@@ -1,8 +1,9 @@
 #!/bin/bash
-# check-pins.sh
+# check-pins.sh [upstream <pin>]
 # Compares every pinned download in build/pins/ with its project's current stable release, from each project's own
 # release source. Prints one line per pin: current, BEHIND (with the upstream version) or UNKNOWN (the source could
 # not be read). Exit 0 only when every pin is current; 1 when any pin is behind; 2 when any source could not be read.
+# With `upstream <pin>` it prints only that project's current stable version.
 # A release is not built or signed unless this exits 0: Ombra does not ship an app with a newer upstream release.
 set -uo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"; PINS="$HERE/../build/pins"
@@ -28,6 +29,8 @@ pinned() { # <pin> -> pinned version
     *) pin "$1" version ;;
   esac
 }
+
+[ "${1:-}" != upstream ] || { upstream "${2:-}"; exit; }
 
 rc=0
 printf '%-22s %-10s %-10s %s\n' PIN PINNED UPSTREAM STATE

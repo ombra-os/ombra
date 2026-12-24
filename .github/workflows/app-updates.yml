@@ -1,0 +1,26 @@
+name: App updates
+on:
+  schedule:
+    - cron: "23 9 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: app-updates
+jobs:
+  publish:
+    if: github.repository == 'ombra-os/ombra' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: app-updates
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: bash scripts/update/auto-apps.sh
+        env:
+          UPDATE_SIGNING_KEY: ${{ secrets.UPDATE_SIGNING_KEY }}
+          OMBRA_KEY_PASS: ${{ secrets.UPDATE_SIGNING_KEY_PASS }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
