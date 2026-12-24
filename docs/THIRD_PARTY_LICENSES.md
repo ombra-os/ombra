@@ -14,10 +14,10 @@ license copies live in `desktop/rootfs/usr/share/ombra-assets/`.
 | Component | Version/commit | License | Pin / provenance |
 |---|---|---|---|
 | Debian | trixie (13.8.0 netinst) | DFSG-free aggregate | build/pins/debian-netinst-arm64.txt |
-| Tor Browser (stable channel, linux-aarch64) | 16.0.3 | MPL-2.0 (+ bundled licenses in the browser directory) | build/pins/torbrowser.txt |
-| Electrum (upstream release tarball in `/opt/electrum`; sha256 pin checked at build, upstream signature checked by the maintainer when the pin was made) | 4.8.4 | MIT | build/pins/electrum.txt |
+| Tor Browser (stable channel, linux-aarch64) | 16.0.4 | MPL-2.0 (+ bundled licenses in the browser directory) | build/pins/torbrowser.txt |
+| Electrum (upstream release tarball in `/opt/electrum`; sha256 pin checked at build, upstream signature checked by the maintainer when the pin was made) | 4.9.0 | MIT | build/pins/electrum.txt |
 | Feather Wallet (AppImage; sha256 pin checked at build, upstream signature checked by the maintainer when the pin was made) | 2.9.1 | BSD-3-Clause | build/pins/feather.txt |
-| SimpleX Chat (arm64 desktop deb; upstream signs only its x86_64 checksums, so this is a sha256 pin with no upstream signature) | 7.1.4 | AGPL-3.0 | build/pins/simplex.txt |
+| SimpleX Chat (arm64 desktop deb; upstream signs only its x86_64 checksums, so this is a sha256 pin with no upstream signature) | 7.1.10 | AGPL-3.0 | build/pins/simplex.txt |
 | Kleopatra, OnionShare, Electrum (icon and libraries for the pinned release), proxychains4 (Debian trixie packages) | trixie | GPL-2.0-or-later, GPL-3.0, MIT, GPL-2.0-or-later | Debian suite |
 | qemu-guest-agent, spice-vdagent (Debian trixie packages; UTM/QEMU guest tools, locked down by `/etc/qemu/qemu-ga.conf`) | trixie | GPL-2.0-or-later, GPL-3.0-or-later | Debian suite |
 | Colloid-kde (look-and-feel, desktop theme, aurorae, color scheme, Kvantum, SDDM greeter) | commit `b768904d10ba9fcb95abfb59538eab100b1fed1e` | GPL-3.0 | desktop/rootfs/usr/share/ombra-assets/README.md |

@@ -124,7 +124,7 @@ What differs from Fusion:
   toolchain version is pinned in `core/rust-toolchain.toml`)
 - `xorriso` (`brew install xorriso`), `python3`
 
-Tor Browser ships from the stable channel (16.0.3, linux-aarch64).
+Tor Browser ships from the stable channel (16.0.4, linux-aarch64).
 
 ## 1. Fetch the pinned Debian netinst
 
@@ -181,14 +181,14 @@ is gitignored). Superseded builds move away, so use the pin's
 
 ```sh
 mkdir -p build/vendor
-curl -L -o build/vendor/tor-browser-linux-aarch64-16.0.3.tar.xz \
-  https://dist.torproject.org/torbrowser/16.0.3/tor-browser-linux-aarch64-16.0.3.tar.xz
-curl -L -o build/vendor/Electrum-4.8.4.tar.gz \
-  https://download.electrum.org/4.8.4/Electrum-4.8.4.tar.gz
+curl -L -o build/vendor/tor-browser-linux-aarch64-16.0.4.tar.xz \
+  https://dist.torproject.org/torbrowser/16.0.4/tor-browser-linux-aarch64-16.0.4.tar.xz
+curl -L -o build/vendor/electrum-4.9.0.tar.gz \
+  https://download.electrum.org/4.9.0/electrum-4.9.0.tar.gz
 curl -L -o build/vendor/feather-2.9.1-arm64.AppImage \
   https://github.com/feather-wallet/feather/releases/download/2.9.1/feather-2.9.1-arm64.AppImage
 curl -L -o build/vendor/simplex-desktop-ubuntu-24_04-aarch64.deb \
-  https://github.com/simplex-chat/simplex-chat/releases/download/v7.1.4/simplex-desktop-ubuntu-24_04-aarch64.deb
+  https://github.com/simplex-chat/simplex-chat/releases/download/v7.1.10/simplex-desktop-ubuntu-24_04-aarch64.deb
 shasum -a 256 build/vendor/*
 ```
 
